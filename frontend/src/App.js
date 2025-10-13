@@ -70,8 +70,7 @@ function App() {
       <header className="app-header">
         <div className="header-content">
           <div className="logo-section">
-            <div className="logo-icon">🌿</div>
-            <h1 className="logo-text">Farmkin</h1>
+            <img src="/farmkin-logo.png" alt="Farmkin Logo" className="logo-image" />
           </div>
           {step <= 5 && (
             <div className="step-indicator">
