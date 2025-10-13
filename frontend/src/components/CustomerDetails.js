@@ -48,6 +48,18 @@ const CustomerDetails = ({ onSubmit }) => {
 
   return (
     <div className="screen-container" data-testid="customer-details-screen">
+      <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+        <img 
+          src="/farmkin-logo.png" 
+          alt="Farmkin Logo" 
+          style={{ 
+            height: '80px', 
+            width: 'auto', 
+            marginBottom: '1rem',
+            objectFit: 'contain'
+          }} 
+        />
+      </div>
       <h2 className="screen-title">Welcome to Farmkin</h2>
       <p className="screen-subtitle">Let's start with your details</p>
       
