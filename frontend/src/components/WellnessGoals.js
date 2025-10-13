@@ -1,13 +1,13 @@
 import { useState } from 'react';
 
 const BASE_GOALS = [
-  { id: 'gut-health', label: 'Better gut health', icon: '🥫' },
+  { id: 'gut-health', label: 'Better gut health', icon: '🦠' },
   { id: 'sleep', label: 'Better sleep', icon: '😴' },
   { id: 'mood', label: 'Better mood', icon: '😊' },
   { id: 'immunity', label: 'Immunity boost', icon: '🛡️' },
   { id: 'weight', label: 'Weight management', icon: '⚖️' },
   { id: 'skin-hair', label: 'Skin & hair health', icon: '✨' },
-  { id: 'diabetes', label: 'Diabetes friendly option', icon: '🩸' }
+  { id: 'diabetes', label: 'Diabetes friendly option', icon: '🩺' }
 ];
 
 const FEMALE_GOAL = { id: 'periods', label: 'Better time during periods', icon: '🌸' };
