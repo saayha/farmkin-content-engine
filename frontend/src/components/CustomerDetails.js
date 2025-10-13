@@ -53,10 +53,12 @@ const CustomerDetails = ({ onSubmit }) => {
           src="/farmkin-logo.png" 
           alt="Farmkin Logo" 
           style={{ 
-            height: '80px', 
+            height: '100px', 
             width: 'auto', 
-            marginBottom: '1rem',
-            objectFit: 'contain'
+            marginBottom: '1.5rem',
+            objectFit: 'contain',
+            display: 'block',
+            margin: '0 auto 1.5rem auto'
           }} 
         />
       </div>
