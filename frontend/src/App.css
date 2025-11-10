@@ -42,7 +42,7 @@ body {
 /* Header */
 .app-header {
   background: var(--white);
-  border-bottom: 3px solid var(--farm-green);
+  border-bottom: 3px solid var(--primary-orange);
   box-shadow: var(--shadow-sm);
   position: sticky;
   top: 0;
