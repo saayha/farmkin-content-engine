@@ -146,21 +146,21 @@
 
 .item-price {
   font-weight: 600;
-  color: var(--earthy-brown);
+  color: var(--accent-brown);
   font-size: 0.95rem;
 }
 
 .item-line-total {
   font-weight: 700;
-  color: var(--dark-green);
+  color: var(--dark-brown);
   font-size: 1.1rem;
   min-width: 100px;
   text-align: right;
 }
 
 .pricing-section {
-  background: linear-gradient(135deg, #FFF8E1 0%, #FFD54F 100%);
-  border: 2px solid var(--accent-yellow);
+  background: linear-gradient(135deg, #fdfcf4 0%, #ffebc8 100%);
+  border: 2px solid var(--golden-yellow);
 }
 
 .pricing-note {
