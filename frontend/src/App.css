@@ -257,24 +257,24 @@ body {
 }
 
 .btn-primary {
-  background: var(--farm-green);
+  background: var(--primary-orange);
   color: var(--white);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--dark-green);
+  background: var(--accent-brown);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
 .btn-secondary {
   background: var(--white);
-  color: var(--farm-green);
-  border: 2px solid var(--farm-green);
+  color: var(--primary-orange);
+  border: 2px solid var(--primary-orange);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--cream-bg);
+  background: var(--light-peach);
   transform: translateY(-2px);
 }
 
