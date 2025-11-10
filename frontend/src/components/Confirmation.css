@@ -46,12 +46,12 @@
   border-bottom: none;
   padding-top: 1.5rem;
   margin-top: 0.5rem;
-  border-top: 2px solid var(--farm-green);
+  border-top: 2px solid var(--primary-orange);
 }
 
 .confirmation-label {
   font-weight: 600;
-  color: var(--dark-green);
+  color: var(--dark-brown);
   font-size: 1.05rem;
 }
 
@@ -63,19 +63,19 @@
 
 .confirmation-amount {
   font-weight: 700;
-  color: var(--farm-green);
+  color: var(--primary-orange);
   font-size: 1.75rem;
 }
 
 .collection-notice {
-  background: var(--accent-yellow);
+  background: var(--golden-yellow);
   color: var(--text-dark);
   padding: 1.5rem;
   border-radius: 12px;
   font-size: 1.15rem;
   font-weight: 600;
   margin: 2rem 0;
-  border: 2px solid #F9A825;
+  border: 2px solid var(--light-yellow);
   box-shadow: var(--shadow-sm);
 }
 
