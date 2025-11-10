@@ -152,6 +152,14 @@ const Recommendation = ({ goals, gender, onConfirm }) => {
             </button>
           ))}
         </div>
+        <div style={{ 
+          marginTop: '1rem', 
+          fontSize: '0.95rem', 
+          color: 'var(--text-light)',
+          fontStyle: 'italic' 
+        }}>
+          💡 Quantities adjust automatically based on duration
+        </div>
       </div>
 
       {/* Product Cards */}
