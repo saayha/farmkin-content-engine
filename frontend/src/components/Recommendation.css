@@ -128,9 +128,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 2px solid var(--farm-green);
+  border: 2px solid var(--primary-orange);
   background: var(--white);
-  color: var(--farm-green);
+  color: var(--primary-orange);
   font-size: 1.25rem;
   font-weight: bold;
   cursor: pointer;
@@ -141,7 +141,7 @@
 }
 
 .quantity-btn:hover:not(:disabled) {
-  background: var(--farm-green);
+  background: var(--primary-orange);
   color: var(--white);
   transform: scale(1.1);
 }
