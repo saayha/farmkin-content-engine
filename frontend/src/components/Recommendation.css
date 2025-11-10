@@ -62,7 +62,7 @@
 }
 
 .product-card:hover {
-  border-color: var(--farm-green);
+  border-color: var(--primary-orange);
   box-shadow: var(--shadow-md);
   transform: translateY(-4px);
 }
@@ -75,7 +75,7 @@
 }
 
 .product-category-badge {
-  background: var(--farm-green);
+  background: var(--primary-orange);
   color: var(--white);
   padding: 0.5rem 1rem;
   border-radius: 20px;
@@ -86,7 +86,7 @@
 .product-name {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--dark-green);
+  color: var(--dark-brown);
   margin-bottom: 0.5rem;
 }
 
