@@ -20,6 +20,27 @@ const Recommendation = ({ goals, gender, onConfirm }) => {
     fetchRecommendation();
   }, []);
 
+  // Update quantities when duration changes
+  useEffect(() => {
+    if (items.length > 0) {
+      updateQuantitiesForDuration(duration);
+    }
+  }, [duration]);
+
+  const updateQuantitiesForDuration = (weeks) => {
+    // Base quantity is 200g for 2 weeks
+    // Scale proportionally: quantity = (weeks / 2) * 200
+    const baseQuantity = 200;
+    const baseWeeks = 2;
+    const scaledQuantity = Math.round((weeks / baseWeeks) * baseQuantity);
+    
+    const newQuantities = {};
+    items.forEach(item => {
+      newQuantities[item.code] = scaledQuantity;
+    });
+    setQuantities(newQuantities);
+  };
+
   const fetchRecommendation = async () => {
     setLoading(true);
     setError('');
