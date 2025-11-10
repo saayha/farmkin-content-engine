@@ -99,7 +99,7 @@
 .product-price {
   font-size: 1.1rem;
   font-weight: 600;
-  color: var(--earthy-brown);
+  color: var(--accent-brown);
   margin-bottom: 0.75rem;
 }
 
@@ -109,7 +109,7 @@
   font-style: italic;
   margin-bottom: 1.25rem;
   padding: 0.75rem;
-  background: rgba(76, 175, 80, 0.1);
+  background: rgba(250, 154, 23, 0.1);
   border-radius: 8px;
 }
 
