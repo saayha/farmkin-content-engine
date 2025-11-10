@@ -233,7 +233,7 @@
 .loading-spinner {
   text-align: center;
   font-size: 1.25rem;
-  color: var(--farm-green);
+  color: var(--primary-orange);
   padding: 3rem;
 }
 
