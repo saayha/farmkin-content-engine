@@ -112,7 +112,7 @@
 }
 
 .order-item:hover {
-  border-color: var(--farm-green);
+  border-color: var(--primary-orange);
   box-shadow: var(--shadow-sm);
 }
 
@@ -123,7 +123,7 @@
 .item-name {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--dark-green);
+  color: var(--dark-brown);
   margin-bottom: 0.25rem;
 }
 
