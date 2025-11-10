@@ -76,7 +76,7 @@
 .qr-text {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--dark-green);
+  color: var(--dark-brown);
 }
 
 .qr-note {
@@ -86,10 +86,10 @@
 }
 
 .payment-instructions {
-  background: #FFF3E0;
+  background: #ffebc8;
   padding: 1.5rem;
   border-radius: 12px;
-  border-left: 4px solid var(--farm-green);
+  border-left: 4px solid var(--primary-orange);
   text-align: left;
   margin-bottom: 2rem;
 }
