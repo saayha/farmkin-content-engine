@@ -52,7 +52,7 @@
 
 .reason-badge {
   display: inline-block;
-  background: var(--farm-green);
+  background: var(--primary-orange);
   color: var(--white);
   padding: 0.75rem 1.5rem;
   border-radius: 50px;
@@ -68,18 +68,18 @@
 
 .goal-badge {
   background: var(--white);
-  color: var(--dark-green);
+  color: var(--dark-brown);
   padding: 0.5rem 1rem;
   border-radius: 20px;
   font-size: 0.9rem;
   font-weight: 500;
-  border: 2px solid var(--farm-green);
+  border: 2px solid var(--primary-orange);
 }
 
 .btn-link {
   background: none;
   border: none;
-  color: var(--farm-green);
+  color: var(--primary-orange);
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
@@ -90,7 +90,7 @@
 }
 
 .btn-link:hover {
-  color: var(--dark-green);
+  color: var(--accent-brown);
 }
 
 .order-items {
