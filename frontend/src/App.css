@@ -91,20 +91,20 @@ body {
 .step-text {
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--farm-green);
+  color: var(--primary-orange);
 }
 
 .step-progress {
   width: 200px;
   height: 8px;
-  background: #E8F5E9;
+  background: #ffebc8;
   border-radius: 10px;
   overflow: hidden;
 }
 
 .step-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--farm-green), var(--dark-green));
+  background: linear-gradient(90deg, var(--primary-orange), var(--accent-brown));
   border-radius: 10px;
   transition: width 0.4s ease;
 }
