@@ -154,7 +154,7 @@
 .quantity-display {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--dark-green);
+  color: var(--dark-brown);
   min-width: 80px;
   text-align: center;
 }
@@ -162,11 +162,11 @@
 .item-total-price {
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--dark-green);
+  color: var(--dark-brown);
   text-align: center;
   margin-bottom: 1rem;
   padding: 0.75rem;
-  background: var(--accent-yellow);
+  background: var(--golden-yellow);
   border-radius: 8px;
 }
 
@@ -174,8 +174,8 @@
   width: 100%;
   padding: 0.875rem;
   background: var(--white);
-  border: 2px solid var(--farm-green);
-  color: var(--farm-green);
+  border: 2px solid var(--primary-orange);
+  color: var(--primary-orange);
   border-radius: 50px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -185,7 +185,7 @@
 }
 
 .btn-alternatives:hover {
-  background: var(--cream-bg);
+  background: var(--light-peach);
   transform: translateY(-2px);
 }
 
