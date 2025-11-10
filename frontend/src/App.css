@@ -223,14 +223,14 @@ body {
 }
 
 .radio-input:checked + .radio-label {
-  border-color: var(--farm-green);
-  background: var(--farm-green);
+  border-color: var(--primary-orange);
+  background: var(--primary-orange);
   color: var(--white);
   box-shadow: var(--shadow-sm);
 }
 
 .radio-label:hover {
-  border-color: var(--farm-green);
+  border-color: var(--primary-orange);
   transform: translateY(-2px);
 }
 
