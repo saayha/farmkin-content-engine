@@ -35,14 +35,14 @@
 }
 
 .duration-btn:hover {
-  border-color: var(--farm-green);
+  border-color: var(--primary-orange);
   transform: translateY(-2px);
 }
 
 .duration-btn.active {
-  background: var(--farm-green);
+  background: var(--primary-orange);
   color: var(--white);
-  border-color: var(--farm-green);
+  border-color: var(--primary-orange);
   box-shadow: var(--shadow-sm);
 }
 
