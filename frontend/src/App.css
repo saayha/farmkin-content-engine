@@ -312,14 +312,14 @@ body {
 }
 
 .option-card:hover {
-  border-color: var(--farm-green);
+  border-color: var(--primary-orange);
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
 }
 
 .option-card.selected {
-  border-color: var(--farm-green);
-  background: var(--farm-green);
+  border-color: var(--primary-orange);
+  background: var(--primary-orange);
   color: var(--white);
   box-shadow: var(--shadow-md);
 }
