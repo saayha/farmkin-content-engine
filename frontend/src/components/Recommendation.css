@@ -1,5 +1,5 @@
 .duration-selector {
-  background: #F1F8E9;
+  background: #ffebc8;
   padding: 1.5rem;
   border-radius: 16px;
   margin-bottom: 2rem;
@@ -9,7 +9,7 @@
 .duration-label {
   font-size: 1.1rem;
   font-weight: 600;
-  color: var(--dark-green);
+  color: var(--dark-brown);
   display: block;
   margin-bottom: 1rem;
 }
