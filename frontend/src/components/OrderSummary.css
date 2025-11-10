@@ -180,19 +180,19 @@
   padding: 1.25rem;
   background: var(--white);
   border-radius: 12px;
-  border: 2px solid var(--farm-green);
+  border: 2px solid var(--primary-orange);
 }
 
 .total-label {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--dark-green);
+  color: var(--dark-brown);
 }
 
 .total-value {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--farm-green);
+  color: var(--primary-orange);
 }
 
 @media (max-width: 768px) {
