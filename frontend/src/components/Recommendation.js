@@ -53,10 +53,14 @@ const Recommendation = ({ goals, gender, onConfirm }) => {
       const recommendedItems = response.data.items;
       setItems(recommendedItems);
       
-      // Set default quantities (200g for each item)
+      // Set default quantities based on current duration (200g for 2 weeks as base)
+      const baseQuantity = 200;
+      const baseWeeks = 2;
+      const scaledQuantity = Math.round((duration / baseWeeks) * baseQuantity);
+      
       const defaultQuantities = {};
       recommendedItems.forEach(item => {
-        defaultQuantities[item.code] = 200;
+        defaultQuantities[item.code] = scaledQuantity;
       });
       setQuantities(defaultQuantities);
     } catch (err) {
