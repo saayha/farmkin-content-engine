@@ -179,8 +179,8 @@ body {
 
 .form-input:focus {
   outline: none;
-  border-color: var(--farm-green);
-  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+  border-color: var(--primary-orange);
+  box-shadow: 0 0 0 4px rgba(250, 154, 23, 0.1);
 }
 
 .form-input::placeholder {
