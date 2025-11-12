@@ -180,7 +180,7 @@ body {
 .form-input:focus {
   outline: none;
   border-color: var(--primary-orange);
-  box-shadow: 0 0 0 4px rgba(254, 201, 87, 0.1);
+  box-shadow: 0 0 0 4px rgba(224, 163, 31, 0.1);
 }
 
 .form-input::placeholder {
