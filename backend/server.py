@@ -30,55 +30,55 @@ app = FastAPI()
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
-# Wellness goal to product mapping (updated with correct PLU/BARCODE codes)
+# Wellness goal to product mapping (updated with correct PLU/BARCODE codes from new catalog)
 WELLNESS_MAPPING = {
     "Better gut health": {
-        "dates": ["08041020"],  # MARIYAM DATES, MAZAFATHI DATES
-        "dryFruits": ["DRY004", "08042090", "08112010"],  # DRY KIWI GREEN, FIG, DRY AMLA
-        "nuts": ["08021200", "08023200"],  # ALMOND, WALNUT KERNALS
-        "seeds": ["SEED003", "SEED006"]  # FLAX SEED, CHIA SEEDS
+        "dates": ["2054", "2053"],  # MARIYAM KING, MAZAFATI
+        "dryFruits": ["2026", "2065", "2069"],  # DRY KIWI GREEN, FIG, DRY AMLA
+        "nuts": ["2003", "2004", "2020"],  # ALMOND, WALNUT KERNALS
+        "seeds": ["2033", "2040"]  # FLAXSEED, CHIA SEEDS
     },
     "Better sleep": {
-        "dates": ["08041020"],  # MARIYAM DATES, MAZAFATHI DATES
-        "dryFruits": ["DRY002", "DRY004"],  # DRY BLUEBERRY, DRY KIWI GREEN
-        "nuts": ["08023200", "08021100"],  # WALNUT KERNALS, WALNUT ROASTED HONEY
-        "seeds": ["SEED002", "08013100"]  # PUMPKIN SEED, MAKHANA
+        "dates": ["2054", "2053"],  # MARIYAM KING, MAZAFATI
+        "dryFruits": ["2024", "2026"],  # DRY BLUEBERRY, DRY KIWI GREEN
+        "nuts": ["2004", "2010", "2020"],  # WALNUT KERNALS, WALNUT ROASTED HONEY
+        "seeds": ["2032", "2038"]  # PUMPKIN SEED DRY, MAKHANA PLAIN
     },
     "Better mood": {
-        "dates": ["08041020"],  # MARIYAM DATES, ARABIAN GOLD
-        "dryFruits": ["DRY003", "DRY002"],  # DRY STRAWBERRY, DRY BLUEBERRY
-        "nuts": ["08013220", "08021200"],  # CASHEW W240, ALMOND
-        "seeds": ["SEED006", "SEED005"]  # CHIA SEEDS, MAKHANA ROASTED & SALTED
+        "dates": ["2054", "2052"],  # MARIYAM KING, ARABIAN GOLD
+        "dryFruits": ["2025", "2024"],  # DRY STRAWBERRY, DRY BLUEBERRY
+        "nuts": ["2001", "2002", "2003"],  # CASHEW W240, CASHEW W320, ALMOND
+        "seeds": ["2040", "2035"]  # CHIA SEEDS, MAKHANA ROASTED SALTED
     },
     "Immunity boost": {
-        "dates": ["08041020"],  # AJWA PREMIUM, MARIYAM DATES
-        "dryFruits": ["DRY001", "08112010", "DRY009"],  # DRY BLACK BERRY, DRY AMLA, CRANBERRIES
-        "nuts": ["08021200", "08023200"],  # ALMOND, WALNUT KERNALS, BRAZIL NUT
-        "seeds": ["SEED001", "SEED006"]  # SUNFLOWER SEED, CHIA SEEDS
+        "dates": ["2049", "2054", "2048"],  # AJWA PREMIUM, MARIYAM KING, MEDJOUL
+        "dryFruits": ["2023", "2069", "2045"],  # DRY BLACK BERRY, DRY AMLA, CRANBERRIES
+        "nuts": ["2003", "2005", "2015"],  # ALMOND, ALMOND JUMBO, BRAZIL NUT
+        "seeds": ["2031", "2040"]  # SUNFLOWER SEEDS, CHIA SEEDS
     },
     "Weight management": {
-        "dates": ["08041020"],  # HAMOONI DATES, DATES BARARRI
-        "dryFruits": ["DRY004", "08131000"],  # DRY KIWI GREEN, APRICOT WET
-        "nuts": ["08021200", "08023200"],  # ALMOND, WALNUT KERNALS
-        "seeds": ["SEED006", "SEED003", "SEED002"]  # CHIA SEEDS, FLAX SEED, PUMPKIN SEED
+        "dates": ["2067", "2063"],  # HAMOONI DATES, DATES BARARRI
+        "dryFruits": ["2026", "2071"],  # DRY KIWI GREEN, APRICOT WET
+        "nuts": ["2003", "2004"],  # ALMOND, WALNUT KERNALS
+        "seeds": ["2040", "2033", "2032"]  # CHIA SEEDS, FLAXSEED, PUMPKIN SEED
     },
     "Skin & hair health": {
-        "dates": ["08041020"],  # MARIYAM DATES, ARABIAN GOLD
-        "dryFruits": ["DRY003", "08042090", "08131000"],  # DRY STRAWBERRY, FIG, APRICOT WET
-        "nuts": ["08021200"],  # ALMOND, BRAZIL NUT
-        "seeds": ["SEED003", "SEED006", "SEED002"]  # FLAX SEED, CHIA SEEDS, PUMPKIN SEED
+        "dates": ["2054", "2052"],  # MARIYAM KING, ARABIAN GOLD
+        "dryFruits": ["2025", "2065", "2071"],  # DRY STRAWBERRY, FIG, APRICOT WET
+        "nuts": ["2003", "2016", "2015"],  # ALMOND, ALMOND MAMRA, BRAZIL NUT
+        "seeds": ["2033", "2040", "2032"]  # FLAXSEED, CHIA SEEDS, PUMPKIN SEED
     },
     "Diabetes friendly option": {
-        "dates": ["08041020"],  # HAMOONI DATES, DATES BARARRI
-        "dryFruits": ["08112010", "08042090"],  # DRY AMLA, FIG
-        "nuts": ["08023200", "08021200", "20081920"],  # WALNUT KERNALS, ALMOND, PECAN NUT
-        "seeds": ["SEED002", "SEED003"]  # PUMPKIN SEED, FLAX SEED
+        "dates": ["2067", "2063"],  # HAMOONI DATES, DATES BARARRI
+        "dryFruits": ["2069", "2065"],  # DRY AMLA, FIG
+        "nuts": ["2004", "2020", "2014"],  # WALNUT KERNALS, PECAN NUTS
+        "seeds": ["2032", "2033"]  # PUMPKIN SEED, FLAXSEED
     },
     "Better time during periods": {
-        "dates": ["08041020"],  # MARIYAM DATES, AJWA PREMIUM
-        "dryFruits": ["08042090", "DRY004"],  # FIG, DRY KIWI GREEN
-        "nuts": ["08021200", "08013220"],  # ALMOND, CASHEW W240
-        "seeds": ["SEED002", "SEED005", "SEED006"]  # PUMPKIN SEED, MAKHANA ROASTED, CHIA SEEDS
+        "dates": ["2054", "2049"],  # MARIYAM KING, AJWA PREMIUM
+        "dryFruits": ["2065", "2026"],  # FIG, DRY KIWI GREEN
+        "nuts": ["2003", "2005", "2001"],  # ALMOND, ALMOND JUMBO, CASHEW W240
+        "seeds": ["2032", "2035", "2040"]  # PUMPKIN SEED, MAKHANA ROASTED, CHIA SEEDS
     }
 }
 
