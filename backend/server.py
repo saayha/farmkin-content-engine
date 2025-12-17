@@ -156,11 +156,12 @@ def select_best_product(codes: List[str], category: str):
 # API Routes
 @api_router.post("/recommendations", response_model=RecommendationResponse)
 async def get_recommendations(request: RecommendationRequest):
-    """Generate product recommendations based on wellness goals"""
+    """Generate product recommendations based on wellness goals - 4 items: 1 Date + 1 Dry Fruit + 1 Nut + 1 Seed"""
     try:
         # Collect unique candidates from all selected goals
         date_candidates = set()
         dry_fruit_candidates = set()
+        nut_candidates = set()
         seed_candidates = set()
         
         goal_rationales = {}
@@ -170,15 +171,17 @@ async def get_recommendations(request: RecommendationRequest):
                 mapping = WELLNESS_MAPPING[goal]
                 date_candidates.update(mapping.get("dates", []))
                 dry_fruit_candidates.update(mapping.get("dryFruits", []))
+                nut_candidates.update(mapping.get("nuts", []))
                 seed_candidates.update(mapping.get("seeds", []))
                 goal_rationales[goal] = goal
         
         # Select 1 from each category
         date_product = select_best_product(list(date_candidates), "dates")
         dry_fruit_product = select_best_product(list(dry_fruit_candidates), "dryFruits")
+        nut_product = select_best_product(list(nut_candidates), "nuts")
         seed_product = select_best_product(list(seed_candidates), "seeds")
         
-        if not date_product or not dry_fruit_product or not seed_product:
+        if not date_product or not dry_fruit_product or not nut_product or not seed_product:
             raise HTTPException(status_code=404, detail="Could not generate complete recommendation")
         
         # Create response with rationales
@@ -197,7 +200,23 @@ async def get_recommendations(request: RecommendationRequest):
                 name=dry_fruit_product['name'],
                 mrp=dry_fruit_product['mrp'],
                 category="dryFruits",
-                rationale=f"Rich in nutrients for {primary_goal.lower()}"
+                rationale=f"Rich in antioxidants for {primary_goal.lower()}"
+            ),
+            ProductItem(
+                code=nut_product['code'],
+                name=nut_product['name'],
+                mrp=nut_product['mrp'],
+                category="nuts",
+                rationale=f"Protein & healthy fats for {primary_goal.lower()}"
+            ),
+            ProductItem(
+                code=seed_product['code'],
+                name=seed_product['name'],
+                mrp=seed_product['mrp'],
+                category="seeds",
+                rationale=f"Essential omega-3 & minerals for {primary_goal.lower()}"
+            )
+        ]
             ),
             ProductItem(
                 code=seed_product['code'],
