@@ -21,7 +21,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Load product catalog
-with open(ROOT_DIR / 'product_catalog.json', 'r') as f:
+with open(ROOT_DIR / 'product_catalog_new.json', 'r') as f:
     PRODUCT_CATALOG = json.load(f)
 
 # Create the main app without a prefix
@@ -30,47 +30,55 @@ app = FastAPI()
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
-# Wellness goal to product mapping
+# Wellness goal to product mapping (updated for new catalog with 4 categories)
 WELLNESS_MAPPING = {
     "Better gut health": {
-        "dates": ["1189", "2188", "1264"],  # Mariyam King, Sukkari Soft, Sukkari Dry
-        "dryFruits": ["1013", "1682", "4416"],  # Almonds
-        "seeds": ["1186", "4418"]  # Flax Seed
+        "dates": ["MARIYAM KING", "MAZAFATHI DATES", "SUKHARI SOFT"],
+        "dryFruits": ["DRY KIWI GREEN", "FIG", "DRY AMLA"],
+        "nuts": ["ALMOND", "ALMOND JUMBO", "WALNUT KERNALS"],
+        "seeds": ["FLAXSEED", "CHIA SEEDS"]
     },
     "Better sleep": {
-        "dates": ["1189", "2188", "1109"],
-        "dryFruits": ["3798"],  # Walnut
-        "seeds": ["1136", "6374"]  # Pumpkin Seed
+        "dates": ["MARIYAM KING", "MAZAFATHI DATES", "SAFAWI DATES"],
+        "dryFruits": ["DRY BLUEBERRY", "DRY KIWI GREEN"],
+        "nuts": ["WALNUT KERNALS", "WALNUT ROASTED HONEY KG", "ALMOND"],
+        "seeds": ["PUMPKIN SEED DRY", "MAKHANA PLAIN"]
     },
     "Better mood": {
-        "dates": ["1189", "1190", "2188"],
-        "dryFruits": ["1048", "1258", "1260", "6444"],  # Cashews
-        "seeds": ["1115"]  # Chia Seed
+        "dates": ["MARIYAM KING", "ARABIAN GOLD DATES", "MAZAFATHI DATES"],
+        "dryFruits": ["DRY STRAWBERRY", "DRY BLUEBERRY"],
+        "nuts": ["CASHEW W240", "CASHEW W320", "ALMOND"],
+        "seeds": ["CHIA SEEDS", "MAKHANA ROASTED SALTED"]
     },
     "Immunity boost": {
-        "dates": ["1008", "1189", "3163"],  # Ajwa, Mariyam
-        "dryFruits": ["1013", "1682", "3798"],  # Almonds, Walnut
-        "seeds": ["2208"]  # Sunflower Seed
+        "dates": ["AJWA PREMIUM", "MARIYAM KING", "MEDJOUL JUMBO"],
+        "dryFruits": ["DRY BLACK BERRY", "DRY AMLA", "CRANBERRIES SLICE"],
+        "nuts": ["ALMOND", "ALMOND JUMBO", "WALNUT KERNALS", "BRAZIL NUT"],
+        "seeds": ["SUNFLOWER SEEDS", "CHIA SEEDS"]
     },
     "Weight management": {
-        "dates": ["2178", "2202", "1264"],  # Dry dates varieties
-        "dryFruits": ["1013", "1682", "4416"],  # Almonds
-        "seeds": ["1115", "1186"]  # Chia, Flax
+        "dates": ["MEDJOOL BLACK LARGE", "DATES BARARRI", "HAMOONI DATES"],
+        "dryFruits": ["DRY KIWI GREEN", "APRICOT WET"],
+        "nuts": ["ALMOND", "ALMOND JUMBO", "WALNUT KERNALS"],
+        "seeds": ["CHIA SEEDS", "FLAXSEED", "PUMPKIN SEED DRY"]
     },
     "Skin & hair health": {
-        "dates": ["1189", "1190", "2188"],
-        "dryFruits": ["1013", "1682", "1469", "4208"],  # Almonds, Brazil Nut
-        "seeds": ["1186", "1115"]  # Flax, Chia
+        "dates": ["MARIYAM KING", "ARABIAN GOLD DATES", "MAZAFATHI DATES"],
+        "dryFruits": ["DRY STRAWBERRY", "FIG", "APRICOT WET"],
+        "nuts": ["ALMOND", "ALMOND JUMBO", "BRAZIL NUT", "WALNUT KERNALS"],
+        "seeds": ["FLAXSEED", "CHIA SEEDS", "PUMPKIN SEED DRY"]
     },
     "Diabetes friendly option": {
-        "dates": ["2178", "2202", "1046"],  # Dry dates (low GI)
-        "dryFruits": ["3798"],  # Walnut
-        "seeds": ["1136", "6374"]  # Pumpkin Seed
+        "dates": ["MEDJOOL BLACK LARGE", "DATES BARARRI", "HAMOONI DATES"],
+        "dryFruits": ["DRY AMLA", "FIG"],
+        "nuts": ["WALNUT KERNALS", "ALMOND", "PECAN NUTS"],
+        "seeds": ["PUMPKIN SEED DRY", "FLAXSEED"]
     },
     "Better time during periods": {
-        "dates": ["1189", "1008", "2188"],
-        "dryFruits": ["1013", "1682", "4416"],  # Almonds
-        "seeds": ["1136", "6374"]  # Pumpkin Seed
+        "dates": ["MARIYAM KING", "AJWA PREMIUM", "MAZAFATHI DATES"],
+        "dryFruits": ["FIG", "DRY KIWI GREEN"],
+        "nuts": ["ALMOND", "ALMOND JUMBO", "CASHEW W240"],
+        "seeds": ["PUMPKIN SEED DRY", "MAKHANA ROASTED SALTED", "CHIA SEEDS"]
     }
 }
 
