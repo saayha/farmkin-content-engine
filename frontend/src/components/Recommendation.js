@@ -175,7 +175,7 @@ const Recommendation = ({ goals, gender, onConfirm }) => {
             </div>
             
             <div className="product-name">{item.name}</div>
-            <div className="product-code">Code: {item.code}</div>
+            <div className="product-code">PLU: {item.code}</div>
             <div className="product-price">₹{item.mrp}/kg</div>
             <div className="product-rationale">{item.rationale}</div>
             
