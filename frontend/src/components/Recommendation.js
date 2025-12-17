@@ -169,7 +169,8 @@ const Recommendation = ({ goals, gender, onConfirm }) => {
             <div className="product-header">
               <div className="product-category-badge">
                 {item.category === 'dates' ? '📅 Date' : 
-                 item.category === 'dryFruits' ? '🥜 Dry Fruit' : '🌱 Seed'}
+                 item.category === 'dryFruits' ? '🍇 Dry Fruit' : 
+                 item.category === 'nuts' ? '🥜 Nut' : '🌱 Seed'}
               </div>
             </div>
             
