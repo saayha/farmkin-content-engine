@@ -217,7 +217,8 @@ async def get_recommendations(request: RecommendationRequest):
                 rationale=f"Essential omega-3 & minerals for {primary_goal.lower()}"
             )
         ]
-            ),
+        
+        return RecommendationResponse(items=items)
             ProductItem(
                 code=seed_product['code'],
                 name=seed_product['name'],
